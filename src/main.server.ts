@@ -1,8 +1,12 @@
-import { BootstrapContext, bootstrapApplication } from '@angular/platform-browser';
-import { App } from './app/app';
-import { config } from './app/app.config.server';
+import { renderModule } from '@angular/platform-server';
+import { AppModule } from './app/app.module';
+import { environment } from './environments/environment.prod';
+import { enableProdMode } from '@angular/core';
 
-const bootstrap = (context: BootstrapContext) =>
-    bootstrapApplication(App, config, context);
+if (environment.production) {
+  enableProdMode();
+}
 
-export default bootstrap;
+export default function render(options: { document?: string; url?: string }) {
+  return renderModule(AppModule, options);
+}

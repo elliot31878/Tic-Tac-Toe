@@ -1,6 +1,12 @@
-import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
-import { App } from './app/app';
+import { platformBrowser } from '@angular/platform-browser';
+import { AppModule } from './app/app.module';
+import { environment } from './environments/environment';
+import { enableProdMode } from '@angular/core';
 
-bootstrapApplication(App, appConfig)
+if (environment.production) {
+  enableProdMode();
+}
+
+platformBrowser()
+  .bootstrapModule(AppModule)
   .catch((err) => console.error(err));

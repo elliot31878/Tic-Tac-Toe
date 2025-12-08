@@ -1,0 +1,15 @@
+<h1>Current Player: {{ player }}</h1>
+
+<button nbButton outline status="danger" (click)="newGame()">New Game</button>
+
+<h2 *ngIf="winner">The Winner iiiis : {{ winner }}</h2>
+
+<main class="grid grid-cols-3 gap-2 max-w-md mx-auto mt-4">
+  <app-square
+    class="border border-gray-500 h-[200px]"
+    *ngFor="let square of squares; let i = index"
+    (click)="makeMove(i)"
+    [value]="square"
+  >
+  </app-square>
+</main>

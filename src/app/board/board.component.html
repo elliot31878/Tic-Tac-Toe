@@ -1,15 +1,31 @@
-<h1>Current Player: {{ player }}</h1>
-
-<button nbButton outline status="danger" (click)="newGame()">New Game</button>
-
-<h2 *ngIf="winner">The Winner iiiis : {{ winner }}</h2>
-
-<main class="grid grid-cols-3 gap-2 max-w-md mx-auto mt-4">
-  <app-square
-    class="border border-gray-500 h-[200px]"
-    *ngFor="let square of squares; let i = index"
-    (click)="makeMove(i)"
-    [value]="square"
+<main class="w-full min-h-screen flex justify-center items-center">
+  <main
+    class="max-h-[700px] min-h-[700px] rounded-4xl bg-yellow-400 min-w-[500px] max-w-[500px] relative"
   >
-  </app-square>
+    <section class="p-4 flex justify-center items-center flex-col">
+      <h1 class="mt-5">Current Player: {{ player }}</h1>
+      <h2 class="text-green-600" *ngIf="winner">
+        The Winner iiiis : <b>{{ winner }}</b>
+      </h2>
+    </section>
+    <section class="grid grid-cols-3 gap-2 max-w-md mx-auto mt-4">
+      <app-square
+        class="border shadow-xl hover:shadow-2xl transition-all border-gray-500 h-[100px] rounded-2xl bg-green-300"
+        *ngFor="let square of squares; let i = index"
+        (click)="makeMove(i)"
+        [value]="square"
+      >
+      </app-square>
+    </section>
+
+    <button
+      class="bg-purple-500 hover:scale-125 cursor-pointer hover:shadow-2xl transition-all text-xl size-10 flex justify-center items-center absolute right-2 bottom-2 rounded-full text-white"
+      nbButton
+      outline
+      status="danger"
+      (click)="newGame()"
+    >
+      +
+    </button>
+  </main>
 </main>

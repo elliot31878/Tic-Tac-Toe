@@ -1,9 +1,15 @@
 <button nbButton *ngIf="!value">
-    {{value}}
+  {{ value }}
 </button>
-<button class="size-full text-2xl" nbButton hero status="success" *ngIf="value==='X'">
-    {{value}}
+<button
+  class="size-full text-2xl text-pink-500"
+  nbButton
+  hero
+  status="success"
+  *ngIf="value === 'X'"
+>
+  {{ value }}
 </button>
-<button class="size-full text-2xl" nbButton hero status="info" *ngIf="value=='O'">
-    {{value}}
+<button class="size-full text-2xl text-purple-700" nbButton hero status="info" *ngIf="value == 'O'">
+  {{ value }}
 </button>
